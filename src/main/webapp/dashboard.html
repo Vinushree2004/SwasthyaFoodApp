@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Swasthya Dashboard</title>
+
+<style>
+
+body{
+margin:0;
+font-family:Arial;
+background:#f5f5f5;
+}
+
+.navbar{
+background:#e23744;
+color:white;
+padding:20px 30px;
+display:flex;
+justify-content:space-between;
+}
+
+.logo{
+font-size:40px;
+font-weight:bold;
+}
+
+.nav-links a{
+color:white;
+text-decoration:none;
+margin-left:20px;
+}
+
+.container{
+padding:30px;
+}
+
+.cards{
+display:flex;
+gap:25px;
+}
+
+.card{
+background:white;
+width:32%;
+border-radius:15px;
+overflow:hidden;
+box-shadow:0 2px 10px rgba(0,0,0,0.1);
+}
+
+.card img{
+width:100%;
+height:230px;
+object-fit:cover;
+}
+
+.details{
+padding:20px;
+}
+
+.price{
+color:#e23744;
+font-size:28px;
+font-weight:bold;
+}
+
+.buttons{
+margin-top:20px;
+}
+
+.buttons button{
+padding:10px 15px;
+border:none;
+border-radius:8px;
+color:white;
+margin-right:10px;
+cursor:pointer;
+}
+
+.fav{
+background:black;
+}
+
+.cart{
+background:#e23744;
+}
+
+.pay{
+background:green;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="navbar">
+
+<div class="logo">
+Swasthya
+</div>
+
+<div class="nav-links">
+
+<a href="cart.html">
+Cart
+</a>
+
+<a href="history.html">
+Orders
+</a>
+
+</div>
+
+</div>
+
+<div class="container">
+
+<h1>Popular Restaurants</h1>
+
+<div class="cards">
+
+<!-- Burger -->
+
+<div class="card">
+
+<img src="images/burger.jpg">
+
+<div class="details">
+
+<h2>Burger King</h2>
+
+<p>Fast Food</p>
+
+<p class="price">
+₹250
+</p>
+
+<div class="buttons">
+
+<button class="fav">
+❤ Favorite
+</button>
+
+<button class="cart"
+onclick="addToCart(
+'Burger King',
+'Fast Food',
+250,
+'images/burger.jpg'
+)">
+
+🛒 Add To Cart
+
+</button>
+
+<button class="pay"
+onclick="window.location.href='payment.html'">
+
+💳 Payment
+
+</button>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- Pizza -->
+
+<div class="card">
+
+<img src="images/pizza.jpg">
+
+<div class="details">
+
+<h2>Pizza Hut</h2>
+
+<p>Italian</p>
+
+<p class="price">
+₹450
+</p>
+
+<div class="buttons">
+
+<button class="fav">
+❤ Favorite
+</button>
+
+<button class="cart"
+onclick="addToCart(
+'Pizza Hut',
+'Italian',
+450,
+'images/pizza.jpg'
+)">
+
+🛒 Add To Cart
+
+</button>
+
+<button class="pay"
+onclick="window.location.href='payment.html'">
+
+💳 Payment
+
+</button>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- Dominos -->
+
+<div class="card">
+
+<img src="images/dominos.jpg">
+
+<div class="details">
+
+<h2>Dominos</h2>
+
+<p>Pizza</p>
+
+<p class="price">
+₹300
+</p>
+
+<div class="buttons">
+
+<button class="fav">
+❤ Favorite
+</button>
+
+<button class="cart"
+onclick="addToCart(
+'Dominos',
+'Pizza',
+300,
+'images/dominos.jpg'
+)">
+
+🛒 Add To Cart
+
+</button>
+
+<button class="pay"
+onclick="window.location.href='payment.html'">
+
+💳 Payment
+
+</button>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<script>
+
+function addToCart(name,type,price,image){
+
+let cart =
+JSON.parse(localStorage.getItem("cart")) || [];
+
+let existing =
+cart.find(item => item.name === name);
+
+if(existing){
+
+existing.qty++;
+}
+else{
+
+cart.push({
+name:name,
+type:type,
+price:price,
+qty:1,
+image:image
+});
+}
+
+localStorage.setItem(
+"cart",
+JSON.stringify(cart)
+);
+
+alert(name + " added to cart");
+}
+
+</script>
+
+</body>
+</html>

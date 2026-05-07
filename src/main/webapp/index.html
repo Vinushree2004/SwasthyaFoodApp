@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+content="width=device-width, initial-scale=1.0">
+
+<title>Swasthya UI</title>
+
+<link rel="stylesheet" href="frontend.css">
+
+</head>
+
+<body>
+
+<!-- HERO SECTION -->
+
+<section class="hero">
+
+<div class="overlay"></div>
+
+<!-- NAVBAR -->
+
+<header class="navbar">
+
+<h1 class="logo">
+Swasthya
+</h1>
+
+<nav>
+
+<a href="#loginBox">
+Login
+</a>
+
+<a href="#signupBox"
+class="btn">
+
+Sign Up
+
+</a>
+
+</nav>
+
+</header>
+
+<!-- HERO CONTENT -->
+
+<div class="hero-content">
+
+<h1 class="main-logo">
+Swasthya
+</h1>
+
+<p>
+Discover the best food & drinks in your city
+</p>
+
+<div class="search-box">
+
+<input type="text"
+id="searchInput"
+placeholder="Search food"
+autocomplete="off">
+
+<button onclick="searchFood()">
+Search
+</button>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- LOGIN POPUP -->
+
+<div id="loginBox"
+class="popup">
+
+<div class="form-box">
+
+<a href="#"
+class="close">
+
+×
+
+</a>
+
+<h2>Login</h2>
+
+<input type="email"
+id="loginEmail"
+placeholder="Email"
+autocomplete="off">
+
+<input type="password"
+id="loginPassword"
+placeholder="Password"
+autocomplete="new-password">
+
+<button onclick="loginUser()">
+
+Login
+
+</button>
+
+</div>
+
+</div>
+
+<!-- SIGNUP POPUP -->
+
+<div id="signupBox"
+class="popup">
+
+<div class="form-box">
+
+<a href="#"
+class="close">
+
+×
+
+</a>
+
+<h2>Sign Up</h2>
+
+<input type="text"
+id="signupName"
+placeholder="Full Name"
+autocomplete="off">
+
+<input type="email"
+id="signupEmail"
+placeholder="Email"
+autocomplete="off">
+
+<input type="password"
+id="signupPassword"
+placeholder="Password"
+autocomplete="new-password">
+
+<button onclick="signupUser()">
+
+Create Account
+
+</button>
+
+</div>
+
+</div>
+
+<script>
+
+function searchFood(){
+
+    let food =
+    document.getElementById("searchInput")
+    .value
+    .toLowerCase();
+
+    if(food === "pizza" ||
+       food === "burger" ||
+       food === "dominos"){
+
+        let user =
+        localStorage.getItem("isLoggedIn");
+
+        if(user !== "true"){
+
+            alert("Please Login First");
+
+            return;
+        }
+
+        window.location.href =
+        "dashboard.html";
+    }
+
+    else{
+
+        alert("Food not found");
+    }
+}
+
+function loginUser(){
+
+    let email =
+    document.getElementById("loginEmail")
+    .value;
+
+    let password =
+    document.getElementById("loginPassword")
+    .value;
+
+    if(email === "" || password === ""){
+
+        alert("Enter email and password");
+
+        return;
+    }
+
+    localStorage.setItem(
+        "isLoggedIn",
+        "true"
+    );
+
+    alert("Login Successful");
+
+    window.location.href =
+    "dashboard.html";
+}
+
+function signupUser(){
+
+    let name =
+    document.getElementById("signupName")
+    .value;
+
+    let email =
+    document.getElementById("signupEmail")
+    .value;
+
+    let password =
+    document.getElementById("signupPassword")
+    .value;
+
+    if(name === "" ||
+       email === "" ||
+       password === ""){
+
+        alert("Fill all fields");
+
+        return;
+    }
+
+    alert("Account Created Successfully");
+
+    window.location.href =
+    "index.html";
+}
+
+</script>
+
+</body>
+</html>

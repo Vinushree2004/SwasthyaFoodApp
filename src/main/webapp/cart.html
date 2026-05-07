@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Swasthya Cart</title>
+
+<style>
+
+body{
+margin:0;
+font-family:Arial;
+background:#f5f5f5;
+}
+
+.navbar{
+background:#e23744;
+color:white;
+padding:20px 30px;
+display:flex;
+justify-content:space-between;
+}
+
+.logo{
+font-size:35px;
+font-weight:bold;
+}
+
+.container{
+display:flex;
+gap:30px;
+padding:30px;
+}
+
+.cart-items{
+flex:2;
+}
+
+.summary{
+flex:1;
+background:white;
+padding:30px;
+border-radius:15px;
+height:fit-content;
+box-shadow:0 2px 10px rgba(0,0,0,0.1);
+}
+
+.card{
+background:white;
+display:flex;
+gap:20px;
+padding:20px;
+margin-bottom:25px;
+border-radius:15px;
+box-shadow:0 2px 10px rgba(0,0,0,0.1);
+}
+
+.card img{
+width:200px;
+height:150px;
+object-fit:cover;
+border-radius:10px;
+}
+
+.details{
+flex:1;
+}
+
+.price{
+color:#e23744;
+font-size:35px;
+font-weight:bold;
+}
+
+.qty{
+display:flex;
+align-items:center;
+gap:10px;
+margin-top:15px;
+}
+
+.qty button{
+width:35px;
+height:35px;
+border:none;
+border-radius:5px;
+font-size:20px;
+cursor:pointer;
+}
+
+.remove{
+color:red;
+cursor:pointer;
+margin-top:15px;
+}
+
+.pay-btn{
+width:100%;
+padding:18px;
+background:green;
+color:white;
+border:none;
+border-radius:10px;
+font-size:22px;
+cursor:pointer;
+}
+
+.total{
+color:#e23744;
+font-size:28px;
+font-weight:bold;
+}
+
+.empty{
+text-align:center;
+font-size:30px;
+margin-top:100px;
+color:gray;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="navbar">
+
+<div class="logo">
+Swasthya
+</div>
+
+</div>
+
+<div class="container">
+
+<div class="cart-items"
+id="cartItems">
+
+</div>
+
+<div class="summary">
+
+<h2>Bill Summary</h2>
+
+<hr>
+
+<h1 class="total"
+id="total">
+
+Total: ₹0
+
+</h1>
+
+<button class="pay-btn"
+onclick="goPayment()">
+
+Proceed to Payment
+
+</button>
+
+</div>
+
+</div>
+
+<script>
+
+let cart =
+JSON.parse(localStorage.getItem("cart")) || [];
+
+function renderCart(){
+
+let cartItems =
+document.getElementById("cartItems");
+
+let total = 0;
+
+if(cart.length === 0){
+
+cartItems.innerHTML =
+"<div class='empty'>Cart is Empty</div>";
+
+document.getElementById("total")
+.innerHTML = "Total: ₹0";
+
+return;
+}
+
+let data = "";
+
+cart.forEach((item,index)=>{
+
+total += item.price * item.qty;
+
+data += `
+
+<div class="card">
+
+<img src="${item.image}">
+
+<div class="details">
+
+<h1>${item.name}</h1>
+
+<p>${item.type}</p>
+
+<h2 class="price">
+₹${item.price}
+</h2>
+
+<div class="qty">
+
+<button onclick="decrease(${index})">
+-
+</button>
+
+<h2>${item.qty}</h2>
+
+<button onclick="increase(${index})">
++
+</button>
+
+</div>
+
+<h3 class="remove"
+onclick="removeItem(${index})">
+
+Remove
+
+</h3>
+
+</div>
+
+</div>
+
+`;
+});
+
+cartItems.innerHTML = data;
+
+document.getElementById("total")
+.innerHTML = "Total: ₹" + total;
+}
+
+function increase(index){
+
+cart[index].qty++;
+
+localStorage.setItem(
+"cart",
+JSON.stringify(cart)
+);
+
+renderCart();
+}
+
+function decrease(index){
+
+if(cart[index].qty > 1){
+
+cart[index].qty--;
+}
+
+localStorage.setItem(
+"cart",
+JSON.stringify(cart)
+);
+
+renderCart();
+}
+
+function removeItem(index){
+
+cart.splice(index,1);
+
+localStorage.setItem(
+"cart",
+JSON.stringify(cart)
+);
+
+renderCart();
+}
+
+function goPayment(){
+
+if(cart.length === 0){
+
+alert("Cart is Empty");
+
+return;
+}
+
+window.location.href =
+"payment.html";
+}
+
+renderCart();
+
+</script>
+
+</body>
+</html>
